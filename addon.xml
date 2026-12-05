@@ -18,6 +18,10 @@
         <license>AGPL-3.0</license>
         <source>https://github.com/PetrSvarc/not-another-webshare-plugin</source>
         <news>
+[B]0.6.0[/B]
+- restore the flat 0.4.0 search results, with one entry per file
+- retain repository updates and the existing add-on ID
+
 [B]0.5.0[/B]
 - group equivalent movie and TV episode search results into version folders
 - rank versions deterministically using language, quality, codec and Webshare metadata

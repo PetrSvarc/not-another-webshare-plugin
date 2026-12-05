@@ -17,8 +17,7 @@ This project is an independently maintained fork of **Yet Another Webshare Plugi
 
 - Webshare account authentication
 - Search and browsing
-- Grouped movie/episode search results with ranked media versions
-- Preferred language, quality and HEVC search ranking
+- Flat search results with one entry per file
 - Video playback
 - Queue and download history
 - File downloads
@@ -32,25 +31,16 @@ NAWSP separates Kodi UI concerns from Webshare communication and keeps filename 
 - `main.py` — Kodi entry point.
 - `yawsp.py` — Kodi menus, routing, playback and download orchestration.
 - `webshare_api.py` — Kodi-independent Webshare HTTP/XML client.
-- `media_results.py` — Kodi-independent media filename parsing, conservative grouping and deterministic ranking.
-- `search_results_ui.py` — Kodi grouped-search and versions-view integration.
+- `media_results.py` and `search_results_ui.py` — retained experimental grouping code, not activated by the Kodi entry point.
 - `series_manager.py` — series discovery, local series metadata and season/episode menus.
 - `md5crypt.py` — historical password-digest helper retained from upstream.
 - `tests/` — API-client and media parsing/ranking regression tests.
 
 This separation makes Webshare request behavior and media matching/ranking testable without importing Kodi modules.
 
-## Media grouping and ranking
+## Search results
 
-Version 0.5.0 makes video search behave more like a media browser than a raw filename list:
-
-- movie releases are conservatively grouped by normalized title and release year;
-- TV releases are conservatively grouped by series, season and episode;
-- ambiguous filenames remain normal individual search results;
-- grouped items open a versions view with a deterministic **Best match** first;
-- ranking can prefer Czech, Slovak or English, a target resolution and HEVC;
-- password-protected files can optionally be hidden;
-- original Webshare filename, size and context actions remain available.
+Version 0.6.0 restores the 0.4.0 flat search: every matching Webshare file appears as a separate list entry, without grouping folders or ranking overrides. The Kodi repository and release workflow are unchanged.
 
 ## Webshare API modernization
 
